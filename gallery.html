@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Nurien Afrina</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #e8dfd1; 
+            color: #3d2514;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+
+           
+            background-image: 
+                linear-gradient(rgba(61, 37, 20, 0.05) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(61, 37, 20, 0.05) 1.5px, transparent 1.5px),
+                linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 60px 60px, 60px 60px, 15px 15px, 15px 15px;
+            background-position: center center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: url('flower-top.png') no-repeat top right; 
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: url('flower-bottom.png') no-repeat bottom left; 
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000000; 
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 12px 30px;
+            background-color: #f6f4e8; 
+            border-radius: 50px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15); 
+            display: inline-block;
+        }
+
+        .nav-links li a:hover {
+            background-color: #e2dfd2; 
+            transform: translateY(-2px);
+        }
+
+        .gallery-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 160px 5% 80px 5%;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .gallery-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            color: #3d2514;
+            display: inline-block;
+            position: relative;
+            border-bottom: 3px solid #3d2514;
+            padding-bottom: 5px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-content: center;
+        }
+
+      
+        .gallery-item {
+            background: #ffffff;
+            padding: 30px 15px; 
+            border: 2px solid #3d2514;
+            border-radius: 6px;
+            box-shadow: 5px 5px 0px #3d2514;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: zoom-in; 
+            position: relative;
+
+         
+            background-image: 
+                linear-gradient(90deg, #3d2514 0px, #3d2514 10px, transparent 10px, transparent 20px),
+                linear-gradient(90deg, #3d2514 0px, #3d2514 10px, transparent 10px, transparent 20px);
+            background-size: 20px 12px;
+            background-position: left 10px top 8px, left 10px bottom 8px;
+            background-repeat: repeat-x;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) translateY(-5px); 
+            box-shadow: 9px 11px 0px #3d2514;
+        }
+
+       
+        .gallery-item img, 
+        .gallery-item video {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            border: 2px solid #3d2514;
+            border-radius: 2px;
+        }
+
+        .active-popup {
+            transform: scale(1.2) translateY(-10px) !important;
+            z-index: 999 !important;
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.4) !important;
+            cursor: zoom-out;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { width: 95%; top: 20px; }
+            .nav-links { gap: 8px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li a { font-size: 11px; padding: 8px 14px; }
+            .gallery-container { padding-top: 140px; }
+            .gallery-title { font-size: 2.5rem; margin-bottom: 30px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; } 
+            .gallery-item { padding: 25px 10px; }
+            .gallery-item img, .gallery-item video { height: 180px; }
+            body::before, body::after { width: 150px; height: 150px; } 
+            .active-popup { transform: scale(1.1) !important; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; } 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="work.html">Work Experience</a></li> 
+            <li><a href="education.html">Education</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <div class="gallery-container">
+        
+        <h1 class="gallery-title">Gallery</h1>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="gallery1.jpg" alt="Gallery Photo 1">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery2.jpg" alt="Gallery Photo 2">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery3.jpg" alt="Gallery Photo 3">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery4.jpg" alt="Gallery Photo 4">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery5.jpg" alt="Gallery Photo 5">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery6.jpg" alt="Gallery Photo 6">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery7.jpg" alt="Gallery Photo 7">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery8.jpg" alt="Gallery Photo 8">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery9.jpg" alt="Gallery Photo 9">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery10.jpg" alt="Gallery Photo 10">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery11.jpg" alt="Gallery Photo 11">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery12.jpg" alt="Gallery Photo 12">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery13.jpg" alt="Gallery Photo 13">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery14.jpg" alt="Gallery Photo 14">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery15.jpg" alt="Gallery Photo 15">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery16.jpg" alt="Gallery Photo 16">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery17.jpg" alt="Gallery Photo 17">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery18.jpg" alt="Gallery Photo 18">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery19.jpg" alt="Gallery Photo 19">
+            </div> 
+
+            <div class="gallery-item">
+                <img src="gallery20.jpg" alt="Gallery Photo 20">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery21.jpg" alt="Gallery Photo 21">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery22.jpg" alt="Gallery Photo 22">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery23.jpg" alt="Gallery Photo 23">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery24.jpg" alt="Gallery Photo 24">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery25.jpg" alt="Gallery Photo 25">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery26.jpg" alt="Gallery Photo 26">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery27.jpg" alt="Gallery Photo 27">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery28.jpg" alt="Gallery Photo 28">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery29.jpg" alt="Gallery Photo 29">
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery30.jpg" alt="Gallery Photo 30">
+            </div>
+
+            <div class="gallery-item">
+                <video autoplay muted loop controls playsinline>
+                    <source src="video1.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="gallery-item">
+                <video autoplay muted loop controls playsinline>
+                    <source src="video2.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="gallery-item">
+                <video autoplay muted loop controls playsinline>
+                    <source src="video3.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', function(e) {
+                if (e.target.tagName === 'VIDEO') {
+                    return; 
+                }
+
+                if (this.classList.contains('active-popup')) {
+                    this.classList.remove('active-popup');
+                } else {
+                    galleryItems.forEach(el => el.classList.remove('active-popup'));
+                    this.classList.add('active-popup');
+                }
+            });
+        });
+
+        const videos = document.querySelectorAll('.gallery-item video');
+        videos.forEach(video => {
+            video.addEventListener('click', function(e) {
+                e.stopPropagation(); 
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Experience</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #e6ebd4 0%, #f6f4e8 100%);
+            color: #333333;
+            overflow-x: hidden;
+            padding-top: 140px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000000; 
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 12px 30px;
+            background-color: #f6f4e8;
+            border-radius: 50px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15); 
+            display: inline-block;
+        }
+
+        .nav-links li a:hover {
+            background-color: #e2dfd2; 
+            transform: translateY(-2px);
+        }
+
+        /* --- ANIMASI STICKER LATAR BELAKANG --- */
+        .sticker {
+            position: absolute;
+            color: rgba(76, 94, 64, 0.15); 
+            font-size: 3.5rem;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            animation: floatSticker 6s ease-in-out infinite alternate;
+        }
+        
+        .stk-book { top: 160px; right: 15%; font-size: 4rem; transform: rotate(15deg); animation-delay: 0s; }
+        .stk-laptop { top: 520px; left: 3%; font-size: 4.5rem; transform: rotate(-10deg); animation-delay: 1.5s; }
+        .stk-compass { top: 880px; right: 5%; font-size: 3.8rem; transform: rotate(20deg); animation-delay: 3s; }
+        .stk-leaf-1 { top: 320px; left: 45%; font-size: 3rem; transform: rotate(-25deg); animation-delay: 0.5s; }
+        .stk-leaf-2 { bottom: 150px; left: 4%; font-size: 3.5rem; transform: rotate(45deg); animation-delay: 2s; }
+
+        @keyframes floatSticker {
+            0% { transform: translateY(0) rotate(var(--rot, 10deg)); }
+            100% { transform: translateY(-12px) rotate(var(--rot-end, 15deg)); }
+        }
+        /* Larasan rotasi unik untuk setiap sticker supaya animasi float tak sekata */
+        .stk-book { --rot: 15deg; --rot-end: 20deg; }
+        .stk-laptop { --rot: -10deg; --rot-end: -5deg; }
+        .stk-compass { --rot: 20deg; --rot-end: 12deg; }
+        .stk-leaf-1 { --rot: -25deg; --rot-end: -30deg; }
+        .stk-leaf-2 { --rot: 45deg; --rot-end: 35deg; }
+
+        .main-container {
+            width: 100%;
+            padding: 20px 8% 40px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2; 
+        }
+
+        .exp-container {
+            width: 100%;
+            max-width: 1150px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .exp-title-container {
+            text-align: left;
+            width: 100%;
+        }
+
+        .exp-title-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: #3b4733;
+        }
+
+        .exp-main-layout {
+            display: flex;
+            gap: 45px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            width: 100%;
+            position: relative;
+        }
+
+        .exp-craft-paper {
+            flex: 1;
+            min-width: 320px;
+            background-color: #c9bda3;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.08);
+            padding: 45px 35px;
+            border-radius: 2px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .exp-craft-paper:hover {
+            transform: translateY(-3px);
+        }
+
+        .exp-craft-paper p {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.8;
+            color: #332b1d;
+            text-align: left;
+        }
+
+        /* --- ANIMASI BINTANG SHINE --- */
+        .canva-star-1, .canva-star-2 {
+            position: absolute;
+            color: #b0a793;
+            user-select: none;
+            animation: starPulse 2.5s infinite ease-in-out;
+        }
+        .canva-star-1 { top: -20px; left: 42%; font-size: 3.5rem; }
+        .canva-star-2 { bottom: -35px; right: 5%; font-size: 4rem; color: #ffffff; animation-delay: 1s; }
+
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: scale(1.2) rotate(90deg); opacity: 1; color: #4c5e40; }
+        }
+
+        .exp-images-showcase {
+            flex: 1.4;
+            display: flex;
+            gap: 25px;
+            min-width: 340px;
+        }
+
+        .exp-img-big {
+            flex: 1.3;
+            background: #ffffff;
+            padding: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            height: 420px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .exp-img-side-stack {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .exp-img-small {
+            background: #ffffff;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            height: 197px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .exp-img-big img, .exp-img-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #bad3eb; 
+        }
+
+        .exp-img-big:hover, .exp-img-small:hover {
+            transform: scale(1.04) translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(76, 94, 64, 0.2);
+        }
+
+        .exp-tape-gallery {
+            width: 100%;
+            max-width: 1150px;
+            padding: 40px 8% 80px 8%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skills-craft-container {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            margin-bottom: -10px;
+        }
+
+        .skills-craft-paper {
+            background-color: #c9bda3;
+            box-shadow: 3px 3px 12px rgba(0,0,0,0.1);
+            padding: 15px 25px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .skills-craft-paper:hover {
+            background-color: #beaf92;
+            transform: scale(1.02);
+        }
+
+        .skills-craft-paper p {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #332b1d;
+        }
+
+        .gallery-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        /* --- POLAROID FRAME ANIMATION --- */
+        .tape-photo-frame {
+            background: #ffffff;
+            padding: 15px 15px 35px 15px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .tape-photo-frame img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background-color: #bad3eb;
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1deg);
+            width: 90px;
+            height: 24px;
+            background-color: rgba(226, 229, 210, 0.85);
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.02);
+            transition: all 0.4s ease;
+        }
+
+        /* Efek hover berayun lembut + Washi tape bertukar warna/kepekatan seolah melekat kuat */
+        .tape-photo-frame:hover {
+            transform: scale(1.05) translateY(-10px) rotate(-2deg);
+            box-shadow: 0 18px 35px rgba(76, 94, 64, 0.25);
+        }
+
+        .tape-photo-frame:hover .washi-tape {
+            background-color: rgba(197, 202, 172, 0.95);
+            transform: translateX(-50%) rotate(2deg) scale(1.05);
+        }
+
+        /* Bezakan putaran rawak pada baris kedua polaroid untuk nampak realistik */
+        .gallery-row:last-child .tape-photo-frame:hover {
+            transform: scale(1.05) translateY(-10px) rotate(2deg);
+        }
+
+        @media (max-width: 768px) {
+            .navbar { width: 95%; top: 20px; }
+            .nav-links { gap: 8px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li a { font-size: 11px; padding: 8px 14px; }
+            .exp-title-container h2 { font-size: 2.8rem; }
+            .exp-images-showcase { flex-direction: column; }
+            .sticker { display: none; } 
+            .skills-craft-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="work.html">Work Experience</a></li> 
+            <li><a href="education.html">Education</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <i class="fa-solid fa-book sticker stk-book"></i>
+    <i class="fa-solid fa-laptop-code sticker stk-laptop"></i>
+    <i class="fa-solid fa-compass sticker stk-compass"></i>
+    <i class="fa-solid fa-seedling sticker stk-leaf-1"></i>
+    <i class="fa-solid fa-leaf sticker stk-leaf-2"></i>
+
+    <div class="main-container">
+        <div class="canva-star-1">✦</div>
+        
+        <div class="exp-container">
+            <div class="exp-title-container">
+                <h2>WORK<br>EXPERIENCE</h2>
+            </div>
+            
+            <div class="exp-main-layout">
+                <div class="exp-craft-paper">
+                    <p>
+                        Completed industrial training at ADTEC JTM Campus Pasir Gudang & Senai, where I gained practical experience in administrative work, records handling, document management, data entry, document scanning, filing, and the use of digital tools such as Google Sheets and Canva. These photos are some of the memories I created while undergoing my industrial training.
+                    </p>
+                </div>
+                
+                <div class="exp-images-showcase">
+                    <div class="exp-img-big">
+                        <img src="work_main.jpg" alt="Work Main">
+                    </div>
+                    <div class="exp-img-side-stack">
+                        <div class="exp-img-small">
+                            <img src="work_slide1.jpg" alt="Work Slide 1">
+                        </div>
+                        <div class="exp-img-small">
+                            <img src="work_slide2.jpg" alt="Work Slide 2">
+                        </div>
+                    </div>
+                </div>    
+            </div>
+        </div>
+    </div>
+
+    <div class="exp-tape-gallery">
+        <div class="canva-star-2">✦</div>
+
+        <div class="skills-craft-container">
+            <div class="skills-craft-paper">
+                <p>Skills: Data Management Skills, Google Sheets Proficiency, Digital and Technical Skills.</p>
+            </div>
+        </div>
+
+        <div class="gallery-row">
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid1.jpg" alt="Polaroid 1"></div>
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid2.jpg" alt="Polaroid 2"></div>
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid3.jpg" alt="Polaroid 3"></div>
+        </div>
+
+        <div class="gallery-row">
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid4.jpg" alt="Polaroid 4"></div>
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid5.jpg" alt="Polaroid 5"></div>
+            <div class="tape-photo-frame"><div class="washi-tape"></div><img src="work_polaroid6.jpg" alt="Polaroid 6"></div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage - Nurien Afrina</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #4c5e40; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('bg.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        
+        .navbar {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000000; 
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 12px 30px;
+            background-color: #f6f4e8; 
+            border-radius: 50px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15); 
+            display: inline-block;
+            text-align: center;
+        }
+
+        .nav-links li a:hover {
+            background-color: #e8e4d3; 
+            transform: translateY(-2px);
+        }
+
+        
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            margin-top: 60px;
+            text-align: left; 
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #f6f4e8;
+            max-width: 480px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { width: 90%; }
+            .nav-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li a { font-size: 11px; padding: 8px 16px; }
+            .hero-content h1 { font-size: 3.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="work.html">Work Experience</a></li> 
+                <li><a href="education.html">Education</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Hi,<br>I'm NURIEN<br>AFRINA.</h1>
+            <p>If everything around seems dark, look again, you may be the light.</p>
+        </div>
+    </section>
+
+</body>
+</html>

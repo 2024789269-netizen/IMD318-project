@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - Nurien Afrina</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #e6ebd4 0%, #f6f4e8 100%);
+            color: #333333;
+            overflow-x: hidden;
+            padding: 140px 0 80px 0; 
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000000; 
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 12px 30px;
+            background-color: #f6f4e8; 
+            border-radius: 50px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15); 
+            display: inline-block;
+        }
+
+        .nav-links li a:hover {
+            background-color: #e2dfd2; 
+            transform: translateY(-2px);
+        }
+
+        .edu-sticker {
+            position: absolute;
+            color: rgba(76, 94, 64, 0.13);
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+       
+        .stk-grad { top: 160px; left: 3%; font-size: 4.5rem; transform: rotate(-15deg); }
+        .stk-cert { top: 600px; right: 3%; font-size: 4rem; transform: rotate(15deg); }
+        .stk-bag { top: 1100px; left: 2%; font-size: 4.2rem; transform: rotate(-10deg); }
+        .stk-books { bottom: 100px; right: 4%; font-size: 4.5rem; transform: rotate(20deg); }
+
+        .edu-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 4%;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .edu-main-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: #3b4733;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .edu-row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(76, 94, 64, 0.1);
+        }
+
+        /* --- DESIGN JADUAL DATA YANG KREATIF & KOMPLEKS --- */
+        .edu-table-wrapper {
+            flex: 1.5;
+            min-width: 320px;
+            overflow-x: auto;
+        }
+
+        .edu-creative-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px; /* Jarak antara baris untuk nampak saperti kad terapung */
+            text-align: left;
+        }
+
+        .edu-creative-table th {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: #3b4733;
+            padding: 10px 15px;
+            border-bottom: 2px solid #3b4733;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .edu-creative-table td {
+            background-color: #c9bda3; /* Warna asal kad kau */
+            padding: 20px 18px;
+            color: #332b1d;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Buat bucu bulat halus pada setiap baris kad jadual */
+        .edu-creative-table tr td:first-child {
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2b2316;
+            width: 20%;
+        }
+
+        .edu-creative-table tr td:last-child {
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+            text-align: center;
+            width: 20%;
+        }
+
+        /* Efek Hover Kreatif pada Baris Jadual Data */
+        .edu-creative-table tr:hover td {
+            background-color: #beaf92;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Style untuk Badge Status Akademik */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .status-graduated {
+            background-color: #4c5e40;
+            color: #ffffff;
+        }
+
+        .status-ongoing {
+            background-color: #dbcaa5;
+            color: #3d2514;
+            border: 1px solid #3d2514;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Pembias tajuk kecil di dalam jadual */
+        .inst-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2b2316;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .inst-details {
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .edu-photo-area {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            min-width: 280px;
+        }
+
+        .edu-polaroid {
+            background: #ffffff;
+            padding: 16px 16px 40px 16px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .edu-polaroid img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .edu-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 95px;
+            height: 25px;
+            background-color: rgba(226, 229, 210, 0.8);
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+        }
+
+        .edu-star {
+            position: absolute;
+            font-size: 2rem;
+            color: #b0a793;
+            user-select: none;
+            top: -20px;
+            right: 5px;
+        }
+
+        .edu-polaroid:hover {
+            transform: scale(1.05) translateY(-7px) rotate(1deg);
+            box-shadow: 0 18px 35px rgba(76, 94, 64, 0.2);
+        }
+
+        @media (max-width: 991px) {
+            .edu-row { flex-direction: column; gap: 30px; }
+            .edu-photo-area { order: -1; } /* Gambar naik atas dulu sebelum jadual pada tablet/phone */
+        }
+
+        @media (max-width: 768px) {
+            .navbar { width: 95%; top: 20px; }
+            .nav-links { gap: 8px; flex-wrap: wrap; justify-content: center; }
+            .nav-links li a { font-size: 11px; padding: 8px 14px; }
+            .edu-main-title h1 { font-size: 3.2rem; }
+            .edu-polaroid { max-width: 100%; }
+            .edu-sticker { display: none; } 
+            .edu-creative-table th { display: none; } /* Sorok header untuk paparan phone supaya responsive */
+            .edu-creative-table td { display: block; width: 100% !important; text-align: left !important; }
+            .edu-creative-table tr td:first-child { border-radius: 6px 6px 0 0; }
+            .edu-creative-table tr td:last-child { border-radius: 0 0 6px 6px; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="work.html">Work Experience</a></li> 
+            <li><a href="education.html">Education</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <i class="fa-solid fa-graduation-cap edu-sticker stk-grad"></i>
+    <i class="fa-solid fa-award edu-sticker stk-cert"></i>
+    <i class="fa-solid fa-school-backpack edu-sticker stk-bag"></i>
+    <i class="fa-solid fa-book-open-reader edu-sticker stk-books"></i>
+
+    <div class="edu-container">
+        <div class="edu-main-title">
+            <h1>EDUCATION</h1>
+        </div>
+
+        <div class="edu-row">
+            <div class="edu-table-wrapper">
+                <table class="edu-creative-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Educational Background Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary School</td>
+                            <td>
+                                <div class="inst-title"><i class="fa-solid fa-school"></i> Sekolah Kebangsaan Taman Rinting 1</div>
+                                <div class="inst-details">I began my foundational educational journey here, developing basic skills and building early academic interests.</div>
+                            </td>
+                            <td><span class="status-badge status-graduated">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="edu-photo-area">
+                <div class="edu-polaroid">
+                    <div class="edu-tape"></div>
+                    <div class="edu-star">✦</div>
+                    <img src="profile3.jpg" alt="Sekolah Rendah">
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-row">
+            <div class="edu-table-wrapper">
+                <table class="edu-creative-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Educational Background Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Secondary School</td>
+                            <td>
+                                <div class="inst-title"><i class="fa-solid fa-building-columns"></i> Sekolah Menengah Kebangsaan Taman Rinting 2</div>
+                                <div class="inst-details">Continued my secondary level studies, taking major examinations and actively joining co-curricular activities until completing SPM.</div>
+                            </td>
+                            <td><span class="status-badge status-graduated">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="edu-photo-area">
+                <div class="edu-polaroid">
+                    <div class="edu-tape"></div>
+                    <img src="profile4.jpg" alt="Sekolah Menengah">
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-row">
+            <div class="edu-table-wrapper">
+                <table class="edu-creative-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Educational Background Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pre-Diploma</td>
+                            <td>
+                                <div class="inst-title"><i class="fa-solid fa-university"></i> UiTM Lendu, Melaka</div>
+                                <div class="inst-details">Chose to pursue a Pre-Diploma programme which served as an intensive bridging course to prepare for specialized diploma courses.</div>
+                            </td>
+                            <td><span class="status-badge status-graduated">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="edu-photo-area">
+                <div class="edu-polaroid">
+                    <div class="edu-tape"></div>
+                    <img src="profile5.jpg" alt="UiTM Lendu Melaka">
+                </div>
+            </div>
+        </div>
+
+        <div class="edu-row">
+            <div class="edu-table-wrapper">
+                <table class="edu-creative-table">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Educational Background Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Diploma Level</td>
+                            <td>
+                                <div class="inst-title"><i class="fa-solid fa-graduation-cap"></i> UiTM Segamat, Johor</div>
+                                <div class="inst-details">Currently pursuing a <strong>Diploma in Information Management</strong>. Gaining advanced training in descriptive cataloging, resource classification, and digital systems monitoring.</div>
+                            </td>
+                            <td><span class="status-badge status-ongoing">Ongoing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="edu-photo-area">
+                <div class="edu-polaroid">
+                    <div class="edu-tape"></div>
+                    <img src="profile6.jpg" alt="UiTM Segamat Johor">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
